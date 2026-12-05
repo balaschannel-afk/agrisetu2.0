@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgriSetu — The Bridge Between Farm and Future</title>
+<link rel="icon" href="logo.svg">
+<style>
+:root{--cream:#fbf5e6;--ink:#1f2a1c;--forest:#14532d;--leaf:#3f8f3f;--sun:#f4a300;--clay:#c2562b;--sky:#dff1f2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Trebuchet MS","Segoe UI",sans-serif;background:var(--cream);color:var(--ink);top:0!important}
+.skiptranslate iframe,.goog-te-banner-frame{display:none!important}#google_translate_element{display:none}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif}
+.rail{position:fixed;left:0;top:0;bottom:0;width:272px;background:var(--forest);color:#fff;padding:22px 14px;overflow-y:auto;z-index:20}
+.brand{display:flex;align-items:center;gap:10px;font-family:Georgia,serif;font-size:26px;margin-bottom:4px}
+.brand svg{width:52px;height:52px;flex:none}
+.tag{font-size:10.5px;color:#bfe3b4;margin:0 0 14px 62px;letter-spacing:.5px}
+.rail small{display:block;font-size:10px;letter-spacing:2px;color:#e9c46a;margin:14px 10px 6px}
+.rail a.l{display:flex;gap:10px;align-items:center;color:#e9f5e4;text-decoration:none;padding:9px 12px;border-radius:10px;font-size:13.5px;cursor:pointer;transition:.2s}
+.rail a.l:hover{background:rgba(255,255,255,.12)}
+.rail a.l.on{background:var(--sun);color:#2a1c00;font-weight:bold}
+.rail .login{display:block;margin-top:18px;text-align:center;background:#fff;color:var(--forest);padding:11px;border-radius:30px;text-decoration:none;font-weight:bold}
+main{margin-left:272px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;padding:8px 20px;position:sticky;top:0;z-index:15;box-shadow:0 2px 8px rgba(0,0,0,.08);flex-wrap:wrap}
+.topbar b{font-size:13px;color:var(--forest)}
+.langs{display:flex;align-items:center;gap:8px}
+.langs select{padding:8px 12px;border:2px solid var(--forest);border-radius:20px;font-size:14px;background:#fffdf6;max-width:220px}
+.ticker{background:var(--ink);color:#ffe9a8;overflow:hidden;white-space:nowrap;font-size:13px;padding:8px 0}
+.ticker div{display:inline-block;padding-left:100%;animation:mv 38s linear infinite}
+@keyframes mv{to{transform:translateX(-100%)}}
+.hero{position:relative;padding:70px 48px 0;background:linear-gradient(#ffd89b 0%,#ffefc7 45%,var(--sky) 100%);overflow:hidden}
+.hero h1{font-size:54px;line-height:1.08;max-width:700px}
+.hero h1 em{color:var(--clay);font-style:normal}
+.hero p{max-width:540px;margin:18px 0 26px;font-size:18px;line-height:1.6}
+.btn{display:inline-block;padding:13px 26px;border-radius:40px;font-weight:bold;text-decoration:none;font-size:15px;margin:0 10px 8px 0;border:2px solid var(--forest);cursor:pointer}
+.b1{background:var(--forest);color:#fff}.b2{color:var(--forest)}
+.scene{display:block;width:100%;height:auto;margin-top:10px}
+.sun{animation:rise 3s ease-out}@keyframes rise{from{transform:translateY(80px);opacity:0}}
+.sec{padding:64px 48px}
+.sec h2{font-size:36px;margin-bottom:8px}
+.sec .lead{color:#5a5f52;max-width:700px;margin-bottom:30px;line-height:1.6}
+.journey{display:grid;grid-template-columns:repeat(5,1fr)}
+.step{text-align:center;padding:0 8px;position:relative}
+.step .c{width:64px;height:64px;border-radius:50%;background:#fff;border:3px solid var(--leaf);display:grid;place-items:center;font-size:28px;margin:0 auto 10px;position:relative;z-index:2}
+.step:not(:last-child)::after{content:"";position:absolute;top:32px;left:50%;width:100%;height:3px;background:repeating-linear-gradient(90deg,var(--leaf) 0 8px,transparent 8px 14px);z-index:1}
+.step b{display:block;font-family:Georgia,serif}.step span{font-size:13px;color:#666}
+.explorer{display:grid;grid-template-columns:330px 1fr;gap:26px;align-items:start}
+.plist{display:grid;gap:8px}
+.pi{background:#fff;border:2px solid transparent;border-radius:14px;padding:11px 14px;cursor:pointer;display:flex;gap:10px;align-items:center;font-size:14px;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.pi:hover{transform:translateX(4px)}.pi.on{border-color:var(--sun);background:#fff8e1}
+.detail{background:#fff;border-radius:22px;padding:30px;box-shadow:0 10px 30px rgba(20,83,45,.12);position:sticky;top:60px}
+.detail .big{font-size:54px}.detail h3{font-size:28px;margin:6px 0 14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{border-radius:14px;padding:16px;font-size:14.5px;line-height:1.6}
+.pb{background:#fdebe3;border-left:5px solid var(--clay)}.sb{background:#e6f4e0;border-left:5px solid var(--leaf)}
+.box b{display:block;font-size:11px;letter-spacing:1.5px;margin-bottom:6px;text-transform:uppercase}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips span{background:var(--forest);color:#fff;padding:7px 14px;border-radius:30px;font-size:13px}
+.card{background:#fff;border-radius:22px;padding:22px;box-shadow:0 10px 30px rgba(20,83,45,.12)}
+.cctl{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.cctl select,.cctl button{padding:10px 14px;border-radius:10px;border:2px solid #e5dcc3;font-size:14px;background:#fffdf6;cursor:pointer}
+.cctl button.on{background:var(--forest);color:#fff;border-color:var(--forest)}
+.cwrap{position:relative}
+#cv{width:100%;height:340px;display:block}
+#tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;padding:6px 10px;border-radius:8px;font-size:12px;display:none;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+.kpi{background:var(--cream);border-radius:12px;padding:12px}.kpi small{color:#777;font-size:12px}.kpi b{display:block;font-size:20px;margin-top:2px}
+.up{color:#1b7f35}.down{color:#b02a2a}
+.aibox{margin-top:14px;background:#fff8e1;border-left:5px solid var(--sun);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.tool{background:#fff;border-radius:20px;padding:24px;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.tool h3{margin-bottom:12px}
+.tool input,.tool select{width:100%;padding:11px;border:2px solid #e5dcc3;border-radius:10px;margin-bottom:10px;font-size:15px;background:#fffdf6}
+.tool button{width:100%;padding:12px;border:0;border-radius:10px;background:var(--forest);color:#fff;font-weight:bold;font-size:15px;cursor:pointer}
+.out{margin-top:12px;background:var(--cream);padding:12px;border-radius:10px;font-size:14px;line-height:1.5;min-height:46px}
+.market{background:var(--forest);color:#fff;border-radius:28px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.market h2{color:#ffe9a8}.market .b3{background:var(--sun);color:#2a1c00;border-color:var(--sun)}
+.mapbox{background:#fff;border-radius:22px;padding:20px;box-shadow:0 10px 30px rgba(20,83,45,.12)}
+.mctl{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.mctl input,.mctl select{flex:1;min-width:170px;padding:12px;border:2px solid #e5dcc3;border-radius:10px;font-size:15px;background:#fffdf6}
+.mctl button,.mctl a{padding:12px 18px;border:0;border-radius:10px;background:var(--forest);color:#fff;font-weight:bold;cursor:pointer;text-decoration:none;font-size:14px}
+.mctl .alt{background:var(--sun);color:#2a1c00}
+.gmap{width:100%;height:440px;border:0;border-radius:14px}
+footer{background:var(--ink);color:#d9d4c0;text-align:center;padding:22px;font-size:14px}
+#chatfab{position:fixed;right:22px;bottom:22px;z-index:50;background:var(--forest);color:#fff;border:0;border-radius:40px;padding:14px 20px;font-size:15px;font-weight:bold;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.3)}
+#chat{position:fixed;right:22px;bottom:80px;width:360px;max-width:calc(100vw - 30px);height:480px;background:#fff;border-radius:20px;box-shadow:0 16px 40px rgba(0,0,0,.3);z-index:50;display:none;flex-direction:column;overflow:hidden}
+#chat.open{display:flex}
+.ch{background:var(--forest);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.ch button{background:none;border:0;color:#fff;font-size:20px;cursor:pointer}
+#msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:#f6faf3}
+.m{max-width:85%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.45}
+.m.bot{background:#fff;border:1px solid #e1e8dc;align-self:flex-start}.m.me{background:var(--forest);color:#fff;align-self:flex-end}
+.qr{display:flex;flex-wrap:wrap;gap:6px;padding:6px 10px;background:#f6faf3}
+.qr span{background:#fff;border:1px solid var(--leaf);color:var(--forest);padding:4px 10px;border-radius:20px;font-size:12px;cursor:pointer}
+.cin{display:flex;border-top:1px solid #eee}.cin input{flex:1;border:0;padding:13px;font-size:14px;outline:0}.cin button{border:0;background:var(--sun);padding:0 18px;font-weight:bold;cursor:pointer}
+@media(max-width:1000px){.rail{position:static;width:100%}main{margin-left:0}.explorer,.two,.market{grid-template-columns:1fr}.journey{grid-template-columns:1fr 1fr}.step:after{display:none}.hero h1{font-size:38px}.sec,.hero{padding-left:20px;padding-right:20px}.detail{position:static}}
+</style></head><body>
+<aside class="rail">
+ <div class="brand notranslate" translate="no"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f7a3a"/><stop offset="1" stop-color="#0d3b1f"/></linearGradient><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd25e"/><stop offset="1" stop-color="#f4a300"/></linearGradient></defs><circle cx="60" cy="60" r="56" fill="url(#g)"/><circle cx="60" cy="60" r="56" fill="none" stroke="#f4a300" stroke-width="3"/><path d="M60 62V34" stroke="#bfe8a8" stroke-width="4" stroke-linecap="round"/><path d="M60 46C48 46 42 38 42 30c10 0 18 5 18 16z" fill="#8bd16b"/><path d="M60 38C70 38 78 32 78 22c-10 0-18 6-18 16z" fill="#b7e68f"/><circle cx="60" cy="20" r="0" fill="none"/><path d="M14 84Q60 28 106 84" fill="none" stroke="url(#s)" stroke-width="8" stroke-linecap="round"/><path d="M28 70v22M44 59v33M60 55v37M76 59v33M92 70v22" stroke="#ffe29a" stroke-width="3.5" stroke-linecap="round"/><path d="M10 92H110" stroke="url(#s)" stroke-width="7" stroke-linecap="round"/><path d="M10 102c14-6 22 6 36 0s22 6 36 0 18 4 28 0" fill="none" stroke="#7cc8e8" stroke-width="3" stroke-linecap="round"/></svg>AgriSetu</div>
+ <div class="tag">THE BRIDGE FROM FARM TO FUTURE</div>
+ <a class="l" href="#top">🏠 Home</a><a class="l" href="#journey">🛤️ Farm-to-Market Path</a>
+ <small>FARMER PROBLEMS</small><div id="nav"></div>
+ <small>FARM TOOLS</small><a class="l" href="#prices">📊 Price Graph</a><a class="l" href="#buy">📍 Buy Seeds Near Me</a><a class="l" href="#tools">🧮 Smart Tools</a><a class="l" href="#market">🛒 Marketplace</a><a class="l" href="#" onclick="toggleChat(true);return false">🤖 AI Assistant</a>
+ <a class="login" href="#">Login / Register</a>
+</aside>
+<main id="top">
+<div class="topbar"><b>🌐 Choose your language (32)</b><div class="langs notranslate" translate="no"><select id="lang" onchange="setLang(this.value)"><option value="en">English</option><option value="ta">தமிழ் (Tamil)</option><option value="hi">हिन्दी (Hindi)</option><option value="te">తెలుగు (Telugu)</option><option value="kn">ಕನ್ನಡ (Kannada)</option><option value="ml">മലയാളം (Malayalam)</option><option value="mr">मराठी (Marathi)</option><option value="gu">ગુજરાતી (Gujarati)</option><option value="bn">বাংলা (Bengali)</option><option value="pa">ਪੰਜਾਬੀ (Punjabi)</option><option value="or">ଓଡ଼ିଆ (Odia)</option><option value="as">অসমীয়া (Assamese)</option><option value="ur">اردو (Urdu)</option><option value="ne">नेपाली (Nepali)</option><option value="si">සිංහල (Sinhala)</option><option value="es">Español</option><option value="fr">Français</option><option value="ar">العربية (Arabic)</option><option value="pt">Português</option><option value="sw">Kiswahili</option><option value="id">Bahasa Indonesia</option><option value="zh-CN">中文 (Chinese)</option><option value="ja">日本語 (Japanese)</option><option value="ko">한국어 (Korean)</option><option value="ru">Русский</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="tr">Türkçe</option><option value="vi">Tiếng Việt</option><option value="th">ไทย (Thai)</option><option value="tl">Filipino</option><option value="my">မြန်မာ (Burmese)</option></select></div></div>
+<div id="google_translate_element"></div>
+<div class="ticker"><div id="tk"></div></div>
+<section class="hero">
+ <h1>Where every <em>farmer</em> meets the <em>future</em>.</h1>
+ <p>Setu means bridge. AgriSetu bridges the gap between the field and forecasts, markets, money, and know-how — in one place.</p>
+ <a class="btn b1" href="#explore">Explore 12 Solutions</a><a class="btn b2" href="#prices">See Price Graph</a><a class="btn b2" onclick="toggleChat(true)">🤖 Ask AI</a>
+ <svg class="scene" viewBox="0 0 1200 260" preserveAspectRatio="none">
+  <g class="sun"><circle cx="900" cy="130" r="70" fill="#f4a300"/><g stroke="#f4a300" stroke-width="5"><path d="M900 30v-20M900 250v-20M800 130h-20M1020 130h-20M830 60l-14-14M984 214l-14-14M970 60l14-14M830 200l-14 14"/></g></g>
+  <path d="M0 200 Q300 120 600 190 T1200 170 V260 H0Z" fill="#7bb661"/>
+  <path d="M0 225 Q300 160 600 220 T1200 205 V260 H0Z" fill="#3f8f3f"/>
+  <path d="M120 215 Q400 20 700 205" fill="none" stroke="#14532d" stroke-width="10" stroke-linecap="round"/>
+  <g stroke="#14532d" stroke-width="6"><path d="M220 130v85M340 82v135M460 62v150M580 100v108"/></g>
+  <text x="90" y="245" font-size="30">👩‍🌾</text><text x="690" y="238" font-size="30">🏬</text>
+ </svg>
+</section>
+<section class="sec" id="journey"><h2>The Farm-to-Market Path</h2><p class="lead">AgriSetu walks with the farmer at every stage of the crop cycle.</p>
+ <div class="journey">
+  <div class="step"><div class="c">🌱</div><b>Plan</b><span>Crop & soil advice</span></div>
+  <div class="step"><div class="c">💧</div><b>Grow</b><span>Weather, water, pests</span></div>
+  <div class="step"><div class="c">🌾</div><b>Harvest</b><span>Labour & machinery</span></div>
+  <div class="step"><div class="c">📦</div><b>Store</b><span>Storage & transport</span></div>
+  <div class="step"><div class="c">🤝</div><b>Sell</b><span>Prices & buyers</span></div>
+ </div></section>
+<section class="sec" id="explore" style="background:#fff7df"><h2>Pick a problem. See the bridge.</h2><p class="lead">Select any challenge to see how it hurts farmers and how AgriSetu fixes it.</p>
+ <div class="explorer"><div class="plist" id="pl"></div><div class="detail" id="dt"></div></div></section>
+
+<section class="sec" id="prices"><h2>Selling Price of Goods</h2><p class="lead">Track crop selling prices (₹ per quintal) and see the AI trend forecast. Figures shown are demo data — connect a mandi-price API for live rates.</p>
+<div class="card"><div class="cctl"><select id="crop" onchange="draw()"></select>
+<button id="r30" class="on" onclick="setR(30)">30 days</button><button id="r12" onclick="setR(12)">12 months</button></div>
+<div class="cwrap"><canvas id="cv"></canvas><div id="tip"></div></div>
+<div class="kpis"><div class="kpi"><small>Latest price</small><b id="k1">-</b></div><div class="kpi"><small>Highest</small><b id="k2">-</b></div><div class="kpi"><small>Lowest</small><b id="k3">-</b></div><div class="kpi"><small>Change</small><b id="k4">-</b></div></div>
+<div class="aibox" id="aiadv"></div></div></section>
+
+<section class="sec" id="buy" style="background:#fff7df"><h2>Buy Seeds & Inputs Near You</h2><p class="lead">Search Google Maps for the nearest shops. Choose what you need, enter your village/city, or use your live location.</p>
+<div class="mapbox"><div class="mctl">
+<select id="mq"><option value="seed shop">🌱 Seed shops</option><option value="fertilizer shop">🧪 Fertilizer shops</option><option value="pesticide shop">🐛 Pesticide shops</option><option value="agricultural equipment dealer">🚜 Farm equipment</option><option value="cold storage">❄️ Cold storage</option><option value="agricultural market mandi">🏪 Mandi / market</option><option value="Krishi Vigyan Kendra">🎓 Krishi Vigyan Kendra</option></select>
+<input id="ml" placeholder="Enter village / city / PIN code">
+<button onclick="gm()">Search</button><button class="alt" onclick="gl()">📡 Use my location</button><a id="og" target="_blank" href="#">Open in Google Maps ↗</a></div>
+<iframe id="gf" class="gmap" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></section>
+<section class="sec" id="tools"><h2>Smart Tools</h2><p class="lead">Small helpers farmers can use right away (demo values — connect real APIs later).</p>
+ <div class="tools">
+  <div class="tool"><h3>🌦️ Weather Advice</h3><select id="wx"><option value="rain">Heavy rain expected</option><option value="heat">Heatwave expected</option><option value="dry">Dry spell expected</option></select><button onclick="wxA()">Get advice</button><div class="out" id="wo"></div></div>
+  <div class="tool"><h3>📈 Sell-or-Store Helper</h3><input id="cp" type="number" placeholder="Today's price (₹/qtl)"><input id="ap" type="number" placeholder="Average price (₹/qtl)"><button onclick="sellA()">Should I sell?</button><div class="out" id="so"></div></div>
+  <div class="tool"><h3>💰 Profit Estimator</h3><input id="ac" type="number" placeholder="Acres"><input id="yl" type="number" placeholder="Yield per acre (qtl)"><input id="pr" type="number" placeholder="Price (₹/qtl)"><input id="cs" type="number" placeholder="Total cost (₹)"><button onclick="pfA()">Calculate</button><div class="out" id="po"></div></div>
+ </div></section>
+<section class="sec" id="market" style="padding-top:0"><div class="market"><div><h2>Direct Marketplace</h2><p class="lead" style="color:#d6ecd0">No middlemen. List your produce, set your price, receive offers from verified buyers.</p><a class="btn b3" href="#">Sell Produce</a></div>
+<div><h2 style="font-size:28px">For Buyers</h2><p class="lead" style="color:#d6ecd0">Find verified farmers and FPOs, compare produce, and order in bulk.</p><a class="btn b3" href="#">Buy Produce</a></div></div></section>
+<footer>© 2026 AgriSetu · Bridging Farms and the Future</footer>
+</main>
+
+<button id="chatfab" onclick="toggleChat()">🤖 AI Assistant</button>
+<div id="chat"><div class="ch"><b>🤖 AgriSetu AI Assistant</b><button onclick="toggleChat(false)">×</button></div>
+<div id="msgs"></div><div class="qr" id="qr"></div>
+<div class="cin"><input id="ci" placeholder="Ask about crops, prices, pests..." onkeydown="if(event.key==='Enter')sendQ()"><button onclick="sendQ()">Send</button></div></div>
+
+<script>
+const P=[{"t": "Unpredictable Weather", "i": "🌦️", "p": "Droughts, floods, irregular rainfall, heat, and storms can destroy crops or sharply reduce yields. Many farmers still depend heavily on monsoon rainfall.", "s": "Local forecasts, rain alerts, heatwave and frost warnings, crop-calendar reminders, and insurance information.", "f": ["Hyper-local forecast", "Rain & heat alerts", "Crop calendar", "Insurance info"], "k": "weather rain flood drought heat storm monsoon climate"}, {"t": "Water & Irrigation Shortage", "i": "💧", "p": "Without reliable irrigation, farmers cannot protect crops during dry spells; in other areas, excess water and waterlogging damage fields.", "s": "Irrigation schedules, water-saving methods, drought alerts, and low-water crop suggestions.", "f": ["Irrigation planner", "Drought alerts", "Water-saving tips", "Low-water crops"], "k": "water irrigation drip waterlogging borewell"}, {"t": "High Cost of Inputs", "i": "💰", "p": "Seeds, fertilizers, pesticides, fuel, machinery, and labour have become expensive, squeezing profit margins.", "s": "Input price comparison, verified suppliers, subsidy information, and group-purchase options.", "f": ["Price comparison", "Verified dealers", "Subsidy finder", "Group buying"], "k": "cost expensive input subsidy margin"}, {"t": "Low or Unstable Market Prices", "i": "📉", "p": "Farmers may sell at low prices due to middlemen, poor market access, oversupply, and price fluctuations—even when production costs are high.", "s": "Daily mandi prices, price trends, direct buyer marketplace, and best-time-to-sell alerts.", "f": ["Live mandi rates", "Price trends", "Direct buyers", "Sell-time alerts"], "k": "middlemen mandi market oversupply"}, {"t": "Debt & Lack of Credit", "i": "🏦", "p": "Uncertain income and high costs can force farmers to borrow; limited access to formal credit and insurance increases financial risk.", "s": "Crop-loan information, insurance options, subsidy schemes, and links to banks or FPOs.", "f": ["Loan guide", "Crop insurance", "Scheme finder", "Bank/FPO links"], "k": "loan debt credit insurance bank borrow"}, {"t": "Pests & Crop Diseases", "i": "🐛", "p": "Infestations and diseases reduce yield and quality, while effective pest-management support may be unavailable.", "s": "Crop-photo upload, pest and disease identification, treatment advice, and expert consultation.", "f": ["Photo diagnosis", "Treatment advice", "Outbreak alerts", "Expert chat"], "k": "pest disease insect worm aphid fungus leaf spot"}, {"t": "Small, Fragmented Landholdings", "i": "🌾", "p": "Many farmers cultivate small plots, which limits mechanization, bargaining power, and economies of scale.", "s": "Farmer groups, FPOs, shared machinery, collective buying and selling.", "f": ["FPO network", "Shared machinery", "Collective selling", "Land records help"], "k": "small land fragmented plot fpo group"}, {"t": "Poor Soil Health", "i": "🪱", "p": "Repeated cultivation, erosion, and insufficient nutrient replenishment can lower fertility and productivity.", "s": "Soil-test upload, fertilizer recommendations, crop-rotation plans, and organic-farming guidance.", "f": ["Soil report upload", "Fertilizer plan", "Crop rotation", "Organic guide"], "k": "soil nutrient fertility erosion ph rotation organic"}, {"t": "Labour Shortage", "i": "👷", "p": "Fewer available farm workers and rising wages make planting, weeding, harvesting, and other operations harder.", "s": "Labour listings, machinery rental, custom-hiring centres, and labour-sharing tools.", "f": ["Labour listings", "Machine rental", "Hiring centres", "Labour sharing"], "k": "labour labor worker wage harvester tractor"}, {"t": "Limited Technology & Knowledge", "i": "📚", "p": "Farmers may lack access to modern equipment, quality seeds, timely advice, and training on improved practices.", "s": "Training videos, improved-practice guides, quality-seed information, and expert advice.", "f": ["Video lessons", "Seed guide", "Live training", "Ask an expert"], "k": "technology knowledge training advice learn"}, {"t": "Poor Storage & Transport", "i": "🚚", "p": "Without warehouses, cold storage, and good roads, produce can spoil or must be sold immediately after harvest at unfavorable prices.", "s": "Warehouse and cold-storage finder, transport listings, and logistics cost estimates.", "f": ["Cold-storage finder", "Truck booking", "Cost estimate", "Warehouse space"], "k": "storage transport warehouse truck cold road"}, {"t": "Post-Harvest Losses", "i": "📦", "p": "Crops can be lost after harvest due to poor handling, storage, processing, or transport.", "s": "Harvest timing, grading, packaging, processing, storage, and transport guidance.", "f": ["Harvest timing", "Grading guide", "Packaging tips", "Storage limits"], "k": "postharvest harvest loss spoil grading packaging"}];
+const nav=document.getElementById("nav"),pl=document.getElementById("pl"),dt=document.getElementById("dt");
+function show(i){const x=P[i];
+ dt.innerHTML=`<div class="big">${x.i}</div><h3>${x.t}</h3><div class="two"><div class="box pb"><b>How it affects farmers</b>${x.p}</div><div class="box sb"><b>AgriSetu solution</b>${x.s}</div></div><div class="chips">${x.f.map(f=>`<span>✔ ${f}</span>`).join("")}</div>`;
+ document.querySelectorAll(".pi,.rail a.p").forEach(e=>e.classList.toggle("on",e.dataset.i==i));}
+P.forEach((x,i)=>{pl.innerHTML+=`<div class="pi" data-i="${i}" onclick="show(${i})"><span>${x.i}</span>${x.t}</div>`;
+ nav.innerHTML+=`<a class="l p" data-i="${i}" href="#explore" onclick="show(${i})">${x.i} ${x.t}</a>`;});
+show(0);
+
+/* ---------- Price graph (demo data) ---------- */
+const CROPS={Wheat:2425,Rice:2300,Maize:2090,Cotton:7100,Onion:2400,Tomato:1800,Potato:1500,Soybean:4600};
+const cropSel=document.getElementById("crop");Object.keys(CROPS).forEach(c=>cropSel.innerHTML+=`<option>${c}</option>`);
+function rnd(seed){let s=seed;return()=>{s=(s*9301+49297)%233280;return s/233280}}
+function series(crop,n){const base=CROPS[crop],r=rnd([...crop].reduce((a,c)=>a+c.charCodeAt(0),0)*(n+1));let v=base*.93,out=[];
+ for(let i=0;i<n;i++){v+= (base-v)*.06+(r()-.5)*base*(n>20?.03:.07);out.push(Math.round(v))}return out}
+let range=30,pts=[],fc=[],labels=[];
+function setR(r){range=r;r30.classList.toggle("on",r==30);r12.classList.toggle("on",r==12);draw()}
+function lab(n,monthly){const a=[],d=new Date();for(let i=n-1;i>=0;i--){const t=new Date(d);monthly?t.setMonth(d.getMonth()-i):t.setDate(d.getDate()-i);a.push(monthly?t.toLocaleString("en",{month:"short",year:"2-digit"}):t.toLocaleString("en",{day:"numeric",month:"short"}))}return a}
+function forecast(arr,k){const n=Math.min(arr.length,12),y=arr.slice(-n),xm=(n-1)/2,ym=y.reduce((a,b)=>a+b,0)/n;
+ let num=0,den=0;y.forEach((v,i)=>{num+=(i-xm)*(v-ym);den+=(i-xm)**2});const m=num/den,b=ym-m*xm,o=[];for(let j=1;j<=k;j++)o.push(Math.round(b+m*(n-1+j)));return o}
+function draw(){const crop=cropSel.value,monthly=range==12,n=monthly?12:30;pts=series(crop,n);fc=forecast(pts,monthly?3:5);
+ labels=lab(n,monthly);const fl=[];const d=new Date();fc.forEach((_,j)=>{const t=new Date(d);monthly?t.setMonth(d.getMonth()+j+1):t.setDate(d.getDate()+j+1);fl.push(monthly?t.toLocaleString("en",{month:"short",year:"2-digit"}):t.toLocaleString("en",{day:"numeric",month:"short"}))});
+ labels=labels.concat(fl);render();
+ const last=pts[n-1],first=pts[0],hi=Math.max(...pts),lo=Math.min(...pts),ch=((last-first)/first*100).toFixed(1);
+ k1.textContent="₹"+last.toLocaleString("en-IN");k2.textContent="₹"+hi.toLocaleString("en-IN");k3.textContent="₹"+lo.toLocaleString("en-IN");
+ k4.innerHTML=`<span class="${ch>=0?'up':'down'}">${ch>=0?'▲':'▼'} ${Math.abs(ch)}%</span>`;
+ const f=fc[fc.length-1],tr=f>last*1.02?"rising":f<last*.98?"falling":"stable";
+ aiadv.innerHTML=`🤖 <b>AI trend:</b> ${crop} prices look <b>${tr}</b>. Forecast: ₹${f.toLocaleString("en-IN")}/qtl in ${fc.length} ${monthly?"months":"days"}. `+(tr=="rising"?"Consider holding stock for a better price if storage is safe.":tr=="falling"?"Consider selling soon or booking a buyer in the marketplace.":"Sell part now and keep part in storage.")+" <small>(Demo forecast, not financial advice.)</small>";}
+function render(hover){const cv=document.getElementById("cv"),dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;
+ const c=cv.getContext("2d");c.scale(dpr,dpr);c.clearRect(0,0,W,H);const all=pts.concat(fc),mn=Math.min(...all)*.97,mx=Math.max(...all)*1.03,L=58,R=14,T=14,B=34,pw=W-L-R,ph=H-T-B,N=all.length;
+ const X=i=>L+pw*i/(N-1),Y=v=>T+ph*(1-(v-mn)/(mx-mn));
+ c.font="11px sans-serif";c.fillStyle="#777";c.strokeStyle="#eee";c.textAlign="right";
+ for(let g=0;g<=4;g++){const v=mn+(mx-mn)*g/4,y=Y(v);c.beginPath();c.moveTo(L,y);c.lineTo(W-R,y);c.stroke();c.fillText("₹"+Math.round(v).toLocaleString("en-IN"),L-6,y+4)}
+ c.textAlign="center";const step=Math.ceil(N/7);labels.forEach((t,i)=>{if(i%step==0)c.fillText(t,X(i),H-12)});
+ const gr=c.createLinearGradient(0,T,0,T+ph);gr.addColorStop(0,"rgba(63,143,63,.35)");gr.addColorStop(1,"rgba(63,143,63,0)");
+ c.beginPath();pts.forEach((v,i)=>i?c.lineTo(X(i),Y(v)):c.moveTo(X(i),Y(v)));c.lineTo(X(pts.length-1),T+ph);c.lineTo(X(0),T+ph);c.closePath();c.fillStyle=gr;c.fill();
+ c.beginPath();pts.forEach((v,i)=>i?c.lineTo(X(i),Y(v)):c.moveTo(X(i),Y(v)));c.strokeStyle="#14532d";c.lineWidth=2.5;c.stroke();
+ c.beginPath();c.setLineDash([6,5]);c.moveTo(X(pts.length-1),Y(pts[pts.length-1]));fc.forEach((v,j)=>c.lineTo(X(pts.length+j),Y(v)));c.strokeStyle="#f4a300";c.lineWidth=2.5;c.stroke();c.setLineDash([]);
+ c.fillStyle="#f4a300";c.textAlign="left";c.fillText("AI forecast",X(pts.length)+4,T+12);
+ if(hover!=null){const v=all[hover],x=X(hover),y=Y(v);c.strokeStyle="#999";c.lineWidth=1;c.beginPath();c.moveTo(x,T);c.lineTo(x,T+ph);c.stroke();c.fillStyle=hover>=pts.length?"#f4a300":"#14532d";c.beginPath();c.arc(x,y,5,0,7);c.fill();
+  tip.style.display="block";tip.style.left=Math.min(x+10,W-130)+"px";tip.style.top=Math.max(y-34,0)+"px";tip.textContent=labels[hover]+": ₹"+v.toLocaleString("en-IN")+(hover>=pts.length?" (forecast)":"")}else tip.style.display="none";
+ render.geo={L,pw,N}}
+cv.addEventListener("mousemove",e=>{const r=cv.getBoundingClientRect(),g=render.geo,i=Math.round((e.clientX-r.left-g.L)/g.pw*(g.N-1));if(i>=0&&i<g.N)render(i)});
+cv.addEventListener("mouseleave",()=>render());
+window.addEventListener("resize",()=>render());draw();
+
+/* ---------- Ticker & tools ---------- */
+document.getElementById("tk").textContent="DEMO MANDI TICKER  •  "+Object.entries(CROPS).map(([k,v])=>k+" ₹"+v.toLocaleString("en-IN")+"/qtl").join("   •   ")+"   •   ";
+function wxA(){const v=wx.value;wo.textContent={rain:"Delay spraying and fertilizer; clear drainage channels; harvest ripe crops early.",heat:"Irrigate early morning or evening; mulch the soil; avoid spraying at midday.",dry:"Schedule extra irrigation; use drip if possible; prefer drought-tolerant varieties."}[v];}
+function sellA(){const c=+cp.value,a=+ap.value;if(!c||!a){so.textContent="Enter both prices.";return}
+ const d=((c-a)/a*100).toFixed(1);so.textContent=c>=a*1.05?`Price is ${d}% above average — good time to sell.`:c<=a*.95?`Price is ${Math.abs(d)}% below average — store if you can and wait.`:`Price is near average (${d}%). Sell part, store part.`;}
+function pfA(){const r=ac.value*yl.value*pr.value,p=r-cs.value;if(!r){po.textContent="Fill all fields.";return}
+ po.textContent=`Revenue ₹${r.toLocaleString("en-IN")} · Profit ₹${p.toLocaleString("en-IN")} (${p>=0?"gain":"loss"})`;}
+
+/* ---------- Google Map ---------- */
+function setMap(q){gf.src="https://www.google.com/maps?q="+encodeURIComponent(q)+"&output=embed";og.href="https://www.google.com/maps/search/"+encodeURIComponent(q)}
+function gm(){const t=mq.value,l=ml.value.trim();setMap(l?t+" in "+l:t+" near me")}
+function gl(){if(!navigator.geolocation){alert("Location not supported");return}navigator.geolocation.getCurrentPosition(p=>setMap(mq.value+" near "+p.coords.latitude+","+p.coords.longitude),()=>alert("Location permission denied. Please type your place instead."))}
+mq.addEventListener("change",gm);gm();
+
+/* ---------- AI assistant ---------- */
+const AI_ENDPOINT=""; // optional: your backend URL that returns {reply:"..."}
+const msgs=document.getElementById("msgs");
+function add(t,who){const d=document.createElement("div");d.className="m "+who;d.innerHTML=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
+function toggleChat(o){const c=document.getElementById("chat");c.classList.toggle("open",o===undefined?undefined:o);if(c.classList.contains("open")&&!msgs.children.length){add("Namaste! 🌾 I'm the AgriSetu assistant. Ask me about weather, pests, soil, loans, storage or crop prices.","bot")}}
+document.getElementById("qr").innerHTML=["Tomato price","Pest on my leaves","Need a loan","Where to buy seeds"].map(q=>`<span onclick="ci.value='${q}';sendQ()">${q}</span>`).join("");
+function local(q){const s=q.toLowerCase();
+ for(const c of Object.keys(CROPS)){if(s.includes(c.toLowerCase())&&/price|rate|sell|cost|worth|mandi/.test(s)){const a=series(c,30),l=a[29],f=forecast(a,5)[4],tr=f>l*1.02?"rising 📈":f<l*.98?"falling 📉":"stable ➖";return `<b>${c}</b>: about ₹${l.toLocaleString("en-IN")}/qtl (demo). Trend is ${tr}. See the <a href="#prices" onclick="toggleChat(false)">price graph</a>.`}}
+ if(/(seed|fertili[sz]er|pesticide|shop|dealer|buy).*(near|where|shop|buy|map)|where.*buy|near me/.test(s)){setTimeout(()=>document.getElementById("buy").scrollIntoView({behavior:"smooth"}),400);return "Opening the 📍 map section — pick what you need and search your village or use your live location."}
+ if(/language|tamil|hindi|translate/.test(s))return "Use the 🌐 language menu at the top. It has 32 languages including Tamil.";
+ let best=-1,bs=0;P.forEach((x,i)=>{const sc=x.k.split(" ").filter(w=>s.includes(w)).length;if(sc>bs){bs=sc;best=i}});
+ if(best>=0){const x=P[best];show(best);return `<b>${x.i} ${x.t}</b><br><i>Effect:</i> ${x.p}<br><br><i>Solution:</i> ${x.s}`}
+ return "I can help with: weather, irrigation, input costs, crop prices, loans, pests, soil, labour, storage and post-harvest losses. Try asking about one of these.";}
+async function sendQ(){const q=ci.value.trim();if(!q)return;ci.value="";add(q,"me");let r;
+ if(AI_ENDPOINT){try{const j=await (await fetch(AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:q})})).json();r=j.reply}catch(e){}}
+ setTimeout(()=>add(r||local(q),"bot"),350)}
+
+/* ---------- 32 languages (Google Translate) ---------- */
+const LANGS="ta,hi,te,kn,ml,mr,gu,bn,pa,or,as,ur,ne,si,es,fr,ar,pt,sw,id,zh-CN,ja,ko,ru,de,it,tr,vi,th,tl,my,en";
+function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:"en",includedLanguages:LANGS,autoDisplay:false},"google_translate_element");
+ const saved=localStorage.getItem("lang");if(saved&&saved!=="en"){lang.value=saved;setLang(saved)}}
+function setLang(code,tries=0){localStorage.setItem("lang",code);const combo=document.querySelector(".goog-te-combo");
+ if(!combo){if(tries<20)setTimeout(()=>setLang(code,tries+1),300);else alert("Language translation needs an internet connection.");return}
+ combo.value=code==="en"?"":code;combo.dispatchEvent(new Event("change"));}
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body></html>
